@@ -79,15 +79,16 @@ body.day{--sea:#015b8e}
 .pbar{width:54px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .pbar i{display:block;height:100%;background:var(--pink);width:0}
 @keyframes pulse{50%{opacity:.35}}
-@media(max-width:600px){.chip{height:38px;padding:0 11px;font-size:14px;gap:6px}.chips{gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-4px -10px 0;padding:4px 10px 10px}.chips::-webkit-scrollbar{display:none}.chip{flex:none}.pbar{display:none}.zchip{padding:0}.zchip button{padding:0 11px}.ptabs{gap:2px}.ptabs button{padding:0 10px;font-size:18px}}
+@media(max-width:600px){.chip{height:38px;padding:0 11px;font-size:14px;gap:6px}.chips{gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-4px -10px 0;padding:4px 10px 10px}.chips::-webkit-scrollbar{display:none}.chip{flex:none}.pbar{display:none}.zchip{padding:0}.zchip button{padding:0 11px}}
 
 /* panel */
 .panel{position:fixed;z-index:30;left:0;right:0;bottom:0;height:min(88vh,88dvh);background:var(--bg);border-radius:20px 20px 0 0;box-shadow:var(--shadow);display:flex;flex-direction:column;transform:translateY(105%);transition:transform .28s ease;padding-bottom:env(safe-area-inset-bottom)}
 .panel.open{transform:none}
-.ptabs{display:flex;gap:6px;padding:12px 12px 8px;border-bottom:1px solid var(--line);align-items:center}
-.ptabs button{height:44px;border:0;border-radius:12px;background:none;padding:0 14px;font:700 19px/1 "Barlow Condensed",sans-serif;color:var(--muted)}
+.ptabs{display:flex;gap:2px;padding:12px 8px 8px;border-bottom:1px solid var(--line);align-items:center;overflow-x:auto;scrollbar-width:none}
+.ptabs::-webkit-scrollbar{display:none}
+.ptabs button{flex:none;height:44px;border:0;border-radius:12px;background:none;padding:0 7px;font:700 16.5px/1 "Barlow Condensed",sans-serif;color:var(--muted)}
 .ptabs button[aria-selected=true]{background:var(--bg2);color:var(--ink)}
-.ptabs .close{margin-left:auto;font:600 15px/1 Inter,sans-serif;color:var(--ink)}
+.ptabs .close{margin-left:auto;width:40px;padding:0;font:400 28px/1 Inter,sans-serif;color:var(--ink);position:sticky;right:0;background:var(--bg)}
 .pbody{overflow:auto;flex:1;padding:14px 16px 28px;overscroll-behavior:contain}
 .pbody[hidden]{display:none}
 .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -232,6 +233,33 @@ a.btn{text-decoration:none;color:inherit}
 .zfoot{font-size:12px;color:var(--muted);margin-top:14px}
 .zbanner{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--bg2);border-radius:12px;padding:8px 10px;margin:0 0 12px;font-size:14px}
 .zbanner button{margin-left:auto;height:32px;border:0;border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px;font:600 13px/1 Inter,sans-serif}
+.mhead h2{font-size:30px}
+.mnote{font-size:12.5px;color:var(--muted);margin:4px 0 10px}
+.mprog{font-weight:600;margin:0 0 8px}
+.mcard{border-radius:14px;background:var(--bg2);margin:0 0 10px;overflow:hidden}
+.mcard>summary{list-style:none;cursor:pointer;padding:12px 12px 10px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:start}
+.mcard>summary::-webkit-details-marker{display:none}
+.mcard .mt{font-weight:700;font-size:16px;line-height:1.25}
+.mcard .mt small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:2px}
+.mcard .mok{font-size:12px;font-weight:700;border-radius:999px;padding:4px 9px;background:var(--bg);white-space:nowrap}
+.mcard.done .mok{background:#d9f5e3;color:#0d5b2c}
+.mcard .mrw{grid-column:1/3;font-size:13px;color:#0d5b2c;font-weight:600}
+.mcard .mmeta{grid-column:1/3;display:flex;flex-wrap:wrap;gap:5px}
+.mcard .mmeta span{font-size:12px;background:var(--bg);border-radius:999px;padding:3px 8px}
+.mbody{padding:0 12px 12px;font-size:14.5px;line-height:1.45}
+.mbody h4{margin:10px 0 4px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.mbody ol{margin:0;padding-left:20px}.mbody ol li{margin:0 0 6px}
+.mbody ul{margin:0;padding-left:18px}
+.mbody .mpts{display:flex;flex-direction:column;gap:5px}
+.mbody .mpts button{display:flex;align-items:center;gap:8px;min-height:40px;border:0;border-radius:10px;background:var(--bg);color:inherit;font:500 13.5px Inter,sans-serif;text-align:left;padding:5px 9px}
+.mbody .mpts small{margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.mbody .mdone{margin-top:12px;width:100%;height:46px;border:0;border-radius:12px;background:var(--pink);color:#fff;font:700 15px Inter,sans-serif}
+.mbody .mdone.on{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.mbody .msrc{font-size:12px;color:var(--muted);margin-top:10px}
+.mbody .msrc a{color:inherit}
+.mgrp{font-size:22px;margin:14px 0 8px}
+.ctuto{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;border:0;border-radius:12px;background:#efe6ff;color:#3b1f78;font:700 14px Inter,sans-serif;text-align:left;padding:8px 12px;margin:0 0 10px}
+.ctuto[hidden]{display:none}
 .cmt{font-size:12px;color:var(--muted);margin:0 0 8px}
 .corig summary{font-size:14px;color:var(--pinkink);cursor:pointer;min-height:32px}
 .corig p{margin:4px 0 8px;color:var(--muted);font-size:14px}
@@ -292,8 +320,16 @@ a.btn{text-decoration:none;color:inherit}
   <div class="ptabs" role="tablist">
     <button role="tab" id="tabZ" aria-selected="false" aria-controls="paneZ" type="button">Zones</button>
     <button role="tab" id="tabF" aria-selected="true" aria-controls="paneF" type="button">Catégories</button>
+    <button role="tab" id="tabM" aria-selected="false" aria-controls="paneM" type="button" hidden>Secrets</button>
     <button role="tab" id="tabS" aria-selected="false" aria-controls="paneS" type="button">Sauvegarde</button>
-    <button class="close" id="panelClose" type="button">Fermer</button>
+    <button class="close" id="panelClose" type="button" aria-label="Fermer">×</button>
+  </div>
+  <div class="pbody" id="paneM" role="tabpanel" hidden>
+    <div class="mhead"><h2>Missions secrètes</h2></div>
+    <p class="mnote" id="mNote"></p>
+    <p class="mprog" id="mProg"></p>
+    <h3 class="mgrp">Bonus permanents</h3><div id="mListB"></div>
+    <h3 class="mgrp">Autres missions secrètes</h3><div id="mListS"></div>
   </div>
   <div class="pbody" id="paneZ" role="tabpanel" hidden>
     <div class="zhead"><h2>Zones</h2><button type="button" class="zall" id="zAll">Toute la carte</button></div>
@@ -372,6 +408,7 @@ a.btn{text-decoration:none;color:inherit}
   <h2 id="cName"></h2>
   <p class="cplace" id="cPlace"></p>
   <div class="ctags" id="cTags" hidden></div>
+  <button class="ctuto" id="cTuto" type="button" hidden></button>
   <div class="ccode" id="cCode" hidden><span>Code</span><b id="cCodeV"></b><small id="cCodeD"></small></div>
   <figure class="cphoto" id="cPhoto" hidden><button type="button" id="cPhotoBtn" aria-label="Agrandir la photo"><img id="cPhotoImg" alt="" crossorigin="anonymous" decoding="async"></button><figcaption>Photo © Rockstar Games · via <a id="cPhotoSrc" href="#" target="_blank" rel="noopener">Open GTA 6 Map</a></figcaption></figure>
   <p class="cdesc" id="cDesc"></p>
@@ -856,7 +893,7 @@ function renderCounts() {
     let gf = 0, gt = 0; cats.forEach((c, i) => { if (c.g === g.k) { gf += catFound[i]; gt += catTotal[i]; } });
     const el = document.getElementById('gc-' + g.k); if (el) el.textContent = fmt(gf) + ' / ' + fmt(gt);
   });
-  renderZoneUi();
+  renderZoneUi(); renderSecretsState();
 }
 function buildPanel() {
   $('#groups').innerHTML = groups.map(g => {
@@ -899,11 +936,12 @@ const desk = () => matchMedia('(min-width:900px)').matches;
 function openPanel(tab) { selectTab(tab); $('#panel').classList.add('open'); closeCard(); }
 function closePanel() { $('#panel').classList.remove('open'); }
 function selectTab(tab) {
-  const t = { zones: ['#tabZ', '#paneZ'], filters: ['#tabF', '#paneF'], save: ['#tabS', '#paneS'] };
+  const t = { zones: ['#tabZ', '#paneZ'], filters: ['#tabF', '#paneF'], secrets: ['#tabM', '#paneM'], save: ['#tabS', '#paneS'] };
   for (const k in t) { $(t[k][0]).setAttribute('aria-selected', String(k === tab)); $(t[k][1]).hidden = k !== tab; }
   if (tab === 'save') { renderSave(); loadHistory(); renderInstall(); renderOffline(); }
 }
 $('#tabZ').onclick = () => selectTab('zones');
+$('#tabM').onclick = () => selectTab('secrets');
 $('#tabF').onclick = () => selectTab('filters');
 $('#tabS').onclick = () => selectTab('save');
 $('#panelClose').onclick = closePanel;
@@ -1095,6 +1133,7 @@ function fillCard(i) {
   cc.hidden = !hasCode;
   if (hasCode) { cc.classList.toggle('nocode', !r[10]); $('#cCodeV').textContent = r[10] || (/^Pas besoin/.test(r[11]) ? 'Aucun' : 'À trouver'); $('#cCodeD').textContent = r[11] || ''; }
   fillPhoto(r);
+  const sm = secretOf.get(r[0]); $('#cTuto').hidden = !sm; if (sm) $('#cTuto').textContent = '📜 Tutoriel : ' + sm.n;
   const tg = tagsOf(r).map(tagLabel).filter(Boolean);
   $('#cTags').hidden = !tg.length;
   $('#cTags').innerHTML = tg.map(([ic, tx, cl]) => '<span' + (cl ? ' class="' + cl + '"' : '') + '><i aria-hidden="true">' + ic + '</i>' + esc(tx) + '</span>').join('');
@@ -1140,6 +1179,55 @@ $('#cNext').onclick = () => {
 };
 
 $('#cLinksL').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; const j = +b.dataset.go; if ((zone >= 0 && locs[j][12] !== zone) || (sub >= 0 && locs[j][13] !== sub)) { setZone(-1, false); toast('Zone retirée pour afficher ce point.'); } if (!visible(j) && only) { only = ''; $('#onlySel').value = ''; filtersChanged(); } openCard(j, true); });
+/* ---------- missions secrètes (secrets.json) ---------- */
+let secrets = [], secretOf = new Map();
+function loadSecrets() {
+  fetch('secrets.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+    secrets = (d.m || []).filter(m => m.pts && m.pts.some(id => idIndex.has(id)));
+    secrets.forEach(m => m.pts.forEach(id => { if (!secretOf.has(id)) secretOf.set(id, m); }));
+    $('#mNote').textContent = d.note || '';
+    buildSecrets(); $('#tabM').hidden = !secrets.length;
+    if (cur >= 0) fillCard(cur);
+  }).catch(() => { $('#tabM').hidden = true; });
+}
+const mDone = m => state.found.has(m.main);
+function buildSecrets() {
+  const card = m => '<details class="mcard" id="m-' + m.id + '"><summary><span class="mt">' + esc(m.n) + '<small>' + esc(m.en) + '</small></span><span class="mok" data-ok="' + m.id + '"></span>'
+    + '<span class="mrw">🎁 ' + esc(m.rw) + '</span><span class="mmeta">' + (m.meta || []).map(x => '<span>' + esc(x) + '</span>').join('') + '</span></summary>'
+    + '<div class="mbody"><h4>Où commencer</h4><p style="margin:0">' + esc(m.start) + '</p>'
+    + '<h4>Étapes</h4><ol>' + m.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>'
+    + (m.tips && m.tips.length ? '<h4>Astuces</h4><ul>' + m.tips.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '')
+    + '<h4>Sur la carte</h4><div class="mpts">' + m.pts.filter(id => idIndex.has(id)).map(id => { const j = idIndex.get(id), o = locs[j]; return '<button type="button" data-mgo="' + j + '">' + badge(cats[o[1]], 'sm') + '<span>' + esc(o[4]) + '</span><small>' + esc(zoneName(o)) + '</small></button>'; }).join('') + '</div>'
+    + '<button type="button" class="mdone" data-done="' + m.id + '"></button>'
+    + '<p class="msrc">Sources : ' + m.src.map(([t, u]) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + '</a>').join(' · ') + '</p></div></details>';
+  $('#mListB').innerHTML = secrets.filter(m => m.g === 'b').map(card).join('');
+  $('#mListS').innerHTML = secrets.filter(m => m.g !== 'b').map(card).join('');
+  renderSecretsState();
+}
+function renderSecretsState() {
+  if (!secrets.length) return;
+  let n = 0;
+  secrets.forEach(m => {
+    const ok = mDone(m); if (ok) n++;
+    const el = document.getElementById('m-' + m.id); if (!el) return;
+    el.classList.toggle('done', ok);
+    el.querySelector('[data-ok]').textContent = ok ? '✓ Faite' : 'À faire';
+    const b = el.querySelector('[data-done]'); b.classList.toggle('on', ok); b.textContent = ok ? '✓ Faite — annuler' : 'Marquer comme faite';
+  });
+  $('#mProg').textContent = n + ' sur ' + secrets.length + ' missions faites';
+}
+function openSecret(id) {
+  openPanel('secrets');
+  const el = document.getElementById('m-' + id); if (!el) return;
+  el.open = true; setTimeout(() => el.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60);
+}
+$('#paneM').addEventListener('click', e => {
+  const d = e.target.closest('[data-done]');
+  if (d) { const m = secrets.find(x => x.id === d.dataset.done); if (!m) return; const on = !mDone(m); setFound(m.main, on); renderSecretsState(); if (on) toast('Mission faite : ' + m.n); return; }
+  const g = e.target.closest('[data-mgo]');
+  if (g) { const j = +g.dataset.mgo; if ((zone >= 0 && locs[j][12] !== zone) || (sub >= 0 && locs[j][13] !== sub)) { setZone(-1, false); } if (!visible(j) && only) { only = ''; $('#onlySel').value = ''; filtersChanged(); } closePanel(); openCard(j, true); }
+});
+$('#cTuto').onclick = () => { const m = cur >= 0 && secretOf.get(locs[cur][0]); if (m) openSecret(m.id); };
 /* ---------- zones ---------- */
 function rotPt(x, y) { const a = rotOn ? 20 * Math.PI / 180 : 0, dx = x - 404, dy = y - 494; return [404 + dx * Math.cos(a) - dy * Math.sin(a), 494 + dx * Math.sin(a) + dy * Math.cos(a)]; }
 const zoneRings = z => z.p.map(p => { const a = []; for (let i = 0; i < p.length; i += 2) a.push([p[i], p[i + 1]]); return a; });
@@ -1370,7 +1458,7 @@ fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.js
   sub = zone >= 0 && ui.q ? subs.findIndex(q => q.n === ui.q && q.z === zone) : -1;
   await prepGlyphs();
   initMap(zones.length ? zones.map((z, i) => ({ n: z.s || z.n, x: z.x, y: z.y, i, c: z.g === 'c', col: z.c, q: z.g === 'v' && subs.some(q => q.z === i) })) : (d.towns || []));
-  buildPanel(); buildOnly(); buildZones(); drawBorders(); drawSubs(); drawZone(); refreshLayer(); renderCounts(); renderSave();
+  buildPanel(); buildOnly(); buildZones(); loadSecrets(); drawBorders(); drawSubs(); drawZone(); refreshLayer(); renderCounts(); renderSave();
   if (desk()) selectTab('filters');
   $('#loader').hidden = true;
   renderInstall(); renderOffline(); loadHistory();
