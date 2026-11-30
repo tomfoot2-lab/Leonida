@@ -264,6 +264,18 @@ a.btn{text-decoration:none;color:inherit}
 .mbody .msrc{font-size:12px;color:var(--muted);margin-top:10px}
 .mbody .msrc a{color:inherit}
 .mgrp{font-size:22px;margin:14px 0 8px}
+.mmap{margin:10px 0 4px}
+.mmap[hidden]{display:none}
+.mmap button,.mphotos button{display:block;padding:0;border:0;background:var(--sea);border-radius:12px;overflow:hidden;cursor:zoom-in}
+.mmap button{width:100%;aspect-ratio:3/2}
+.mmap img{display:block;width:100%;height:100%;object-fit:cover}
+.mmap figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.mphotos{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.mphotos::-webkit-scrollbar{display:none}
+.mphotos button{flex:none;width:168px;aspect-ratio:16/9;position:relative}
+.mphotos button[hidden]{display:none}
+.mphotos img{width:100%;height:100%;object-fit:cover;display:block}
+.mphotos span{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 4px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:11.5px;font-weight:600;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ctuto{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;border:0;border-radius:12px;background:#efe6ff;color:#3b1f78;font:700 14px Inter,sans-serif;text-align:left;padding:8px 12px;margin:0 0 10px}
 .ctuto[hidden]{display:none}
 .cmt{font-size:12px;color:var(--muted);margin:0 0 8px}
@@ -1105,12 +1117,16 @@ function vClamp() {
   V.x = Math.min(0, Math.max(w * (1 - V.s), V.x)); V.y = Math.min(0, Math.max(h * (1 - V.s), V.y));
 }
 function vZoomAt(qx, qy, s) { const px = (qx - V.x) / V.s, py = (qy - V.y) / V.s; V.s = s; V.x = qx - s * px; V.y = qy - s * py; vClamp(); vApply(); }
+function viewSrc(src, ret) {
+  if (!src) return;
+  V.s = 1; V.x = 0; V.y = 0; V.pts.clear(); V.g = null; V.ret = ret || null; vApply();
+  $('#vImg').src = src; $('#viewer').hidden = false; $('#vClose').focus();
+}
 function openViewer() {
   const img = $('#cPhotoImg'); if (!img.currentSrc || $('#cPhoto').classList.contains('loading') || $('#cPhoto').classList.contains('err')) return;
-  V.s = 1; V.x = 0; V.y = 0; V.pts.clear(); V.g = null; vApply();
-  $('#vImg').src = img.currentSrc; $('#viewer').hidden = false; $('#vClose').focus();
+  viewSrc(img.currentSrc, $('#cPhotoBtn'));
 }
-function closeViewer() { $('#viewer').hidden = true; clearTimeout(V.tapTmr); $('#cPhotoBtn').focus(); }
+function closeViewer() { $('#viewer').hidden = true; clearTimeout(V.tapTmr); (V.ret || $('#cPhotoBtn')).focus(); }
 $('#cPhotoBtn').onclick = openViewer;
 $('#vClose').onclick = e => { e.stopPropagation(); closeViewer(); };
 (() => {
@@ -1216,7 +1232,9 @@ function buildSecrets() {
   const card = m => '<details class="mcard" id="m-' + m.id + '"><summary><span class="mt">' + esc(m.n) + '<small>' + esc(m.en) + '</small></span><span class="mok" data-ok="' + m.id + '"></span>'
     + '<span class="mrw">🎁 ' + esc(m.rw) + '</span><span class="mmeta">' + (m.meta || []).map(x => '<span>' + esc(x) + '</span>').join('') + '</span></summary>'
     + '<div class="mbody"><h4>Où commencer</h4><p style="margin:0">' + esc(m.start) + '</p>'
+    + '<figure class="mmap"><button type="button" data-view="secrets/' + esc(m.id) + '.webp"><img src="secrets/' + esc(m.id) + '.webp" loading="lazy" alt="Plan des étapes : ' + esc(m.n) + '" onerror="this.closest(\'figure\').hidden=true"></button><figcaption>Plan : les numéros sont ceux des étapes · touche pour agrandir</figcaption></figure>'
     + '<h4>Étapes</h4><ol>' + m.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>'
+    + mPhotos(m)
     + (m.tips && m.tips.length ? '<h4>Astuces</h4><ul>' + m.tips.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '')
     + '<h4>Sur la carte</h4><div class="mpts">' + m.pts.filter(id => idIndex.has(id)).map(id => { const j = idIndex.get(id), o = locs[j]; return '<button type="button" data-mgo="' + j + '">' + badge(cats[o[1]], 'sm') + '<span>' + esc(o[4]) + '</span><small>' + esc(zoneName(o)) + '</small></button>'; }).join('') + '</div>'
     + '<button type="button" class="mdone" data-done="' + m.id + '"></button>'
@@ -1224,6 +1242,12 @@ function buildSecrets() {
   $('#mListB').innerHTML = secrets.filter(m => m.g === 'b').map(card).join('');
   $('#mListS').innerHTML = secrets.filter(m => m.g !== 'b').map(card).join('');
   renderSecretsState();
+}
+function mPhotos(m) {
+  if (!PHOTO_HOSTS.length) return '';
+  const js = m.pts.map(id => idIndex.get(id)).filter(j => j != null && locs[j][8]);
+  if (!js.length) return '';
+  return '<h4>Photos</h4><div class="mphotos">' + js.map(j => '<button type="button" data-ph="' + j + '"><img data-f="' + esc(locs[j][8]) + '" alt="' + esc(locs[j][4]) + '" crossorigin="anonymous"><span>' + esc(locs[j][4]) + '</span></button>').join('') + '</div><p class="msrc" style="margin-top:4px">Photos © Rockstar Games, via Open GTA 6 Map</p>';
 }
 function renderSecretsState() {
   if (!secrets.length) return;
@@ -1242,7 +1266,13 @@ function openSecret(id) {
   const el = document.getElementById('m-' + id); if (!el) return;
   el.open = true; setTimeout(() => el.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60);
 }
+$('#paneM').addEventListener('toggle', e => {
+  const d = e.target; if (!d.open || !d.classList || !d.classList.contains('mcard')) return;
+  d.querySelectorAll('img[data-f]:not([src])').forEach(img => photoSet(img, img.dataset.f, ok => { if (!ok) img.closest('button').hidden = true; }));
+}, true);
 $('#paneM').addEventListener('click', e => {
+  const v = e.target.closest('[data-view]'); if (v) { viewSrc(new URL(v.dataset.view, location.href).href, v); return; }
+  const ph = e.target.closest('[data-ph]'); if (ph) { const im = ph.querySelector('img'); if (im && im.complete && im.naturalWidth) viewSrc(im.currentSrc, ph); return; }
   const d = e.target.closest('[data-done]');
   if (d) { const m = secrets.find(x => x.id === d.dataset.done); if (!m) return; const on = !mDone(m); setFound(m.main, on); renderSecretsState(); if (on) toast('Mission faite : ' + m.n); return; }
   const g = e.target.closest('[data-mgo]');
