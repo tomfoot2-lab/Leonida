@@ -1,7 +1,7 @@
 // Leonida — carte FR : fonctionnement hors ligne.
 // Coquille et données : réseau d'abord (pour recevoir les mises à jour), cache en secours.
-// Morceaux de carte, polices et photos déjà vues : cache d'abord. La synchro GitHub n'est jamais mise en cache.
-const VERSION = 'v12';
+// Morceaux de carte (les nôtres et ceux d'Open GTA 6 Map), polices et photos déjà vues : cache d'abord. La synchro GitHub n'est jamais mise en cache.
+const VERSION = 'v13';
 const SHELL = 'leonida-shell-' + VERSION;
 const DATA = 'leonida-data';
 const TILES = 'leonida-tiles';
@@ -29,6 +29,8 @@ self.addEventListener('fetch', e => {
   const u = new URL(req.url);
   if (u.hostname === 'api.github.com' || u.hostname.endsWith('githubusercontent.com')) return;
   if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') { e.respondWith(cacheFirst(FONTS, req)); return; }
+  // Fond de carte détaillé, chargé depuis Open GTA 6 Map : gardé sur l'appareil une fois vu (ou téléchargé).
+  if (u.hostname === 'fbritoferreira.github.io' && u.pathname.startsWith('/gta6/tiles/')) { e.respondWith(cacheFirst(TILES, req)); return; }
   if ((u.hostname === 'fbritoferreira.github.io' && u.pathname.startsWith('/gta6/screenshots/'))
     || (u.hostname === 'cdn.jsdelivr.net' && u.pathname.startsWith('/gh/fbritoferreira/gta6@'))) {
     const p = cacheFirst(PHOTOS, req);
