@@ -1,7 +1,7 @@
 // Leonida — carte FR : fonctionnement hors ligne.
 // Coquille et données : réseau d'abord (pour recevoir les mises à jour), cache en secours.
 // Morceaux de carte (les nôtres et ceux d'Open GTA 6 Map), polices et photos déjà vues : cache d'abord. La synchro GitHub n'est jamais mise en cache.
-const VERSION = 'v14';
+const VERSION = 'v15';
 const SHELL = 'leonida-shell-' + VERSION;
 const DATA = 'leonida-data';
 const TILES = 'leonida-tiles';
@@ -20,6 +20,8 @@ self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
     .then(keys => Promise.all(keys.filter(k => k.startsWith('leonida-shell-') && k !== SHELL).map(k => caches.delete(k))))
+    // morceaux de carte gardés sous l'ancienne adresse d'Open GTA 6 Map : plus utilisés, on libère la place
+    .then(() => caches.open(TILES)).then(c => c.keys().then(ks => Promise.all(ks.filter(r => r.url.startsWith('https://fbritoferreira.github.io/')).map(r => c.delete(r)))))
     .then(() => self.clients.claim()));
 });
 
@@ -30,8 +32,10 @@ self.addEventListener('fetch', e => {
   if (u.hostname === 'api.github.com' || u.hostname.endsWith('githubusercontent.com')) return;
   if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') { e.respondWith(cacheFirst(FONTS, req)); return; }
   // Fond de carte détaillé, chargé depuis Open GTA 6 Map : gardé sur l'appareil une fois vu (ou téléchargé).
-  if (u.hostname === 'fbritoferreira.github.io' && u.pathname.startsWith('/gta6/tiles/')) { e.respondWith(cacheFirst(TILES, req)); return; }
-  if ((u.hostname === 'fbritoferreira.github.io' && u.pathname.startsWith('/gta6/screenshots/'))
+  // (le site a déménagé sur gta6.fbritoferreira.com le 15 décembre)
+  if (u.hostname === 'gta6.fbritoferreira.com' && u.pathname.startsWith('/tiles/')) { e.respondWith(cacheFirst(TILES, req)); return; }
+  if ((u.hostname === 'gta6.fbritoferreira.com' && u.pathname.startsWith('/screenshots/'))
+    || (u.hostname === 'fbritoferreira.github.io' && u.pathname.startsWith('/gta6/screenshots/'))
     || (u.hostname === 'cdn.jsdelivr.net' && u.pathname.startsWith('/gh/fbritoferreira/gta6@'))) {
     const p = cacheFirst(PHOTOS, req);
     e.respondWith(p);
