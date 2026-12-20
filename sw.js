@@ -1,7 +1,7 @@
 // Leonida — carte FR : fonctionnement hors ligne.
 // Coquille et données : réseau d'abord (pour recevoir les mises à jour), cache en secours.
 // Morceaux de carte (les nôtres et ceux d'Open GTA 6 Map), polices et photos déjà vues : cache d'abord. La synchro GitHub n'est jamais mise en cache.
-const VERSION = 'v15';
+const VERSION = 'v16';
 const SHELL = 'leonida-shell-' + VERSION;
 const DATA = 'leonida-data';
 const TILES = 'leonida-tiles';
@@ -9,7 +9,8 @@ const FONTS = 'leonida-fonts';
 const PHOTOS = 'leonida-photos';
 const PHOTO_MAX = 400;
 const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './vendor/leaflet.js', './vendor/leaflet.css',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon.png', './data.json'];
+  './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon.png', './data.json',
+  './tg/lut.png?v=1', './ta/lut.png?v=2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(SHELL_FILES)));
